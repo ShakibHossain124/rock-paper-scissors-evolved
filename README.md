@@ -1,32 +1,80 @@
-# React + TypeScript + Vite
+# Rock Paper Scissors Evolved
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A customizable, one-player Rock Paper Scissors game built with React, TypeScript, Vite, and Tailwind CSS.
 
-Currently, two official plugins are available:
+The game extends the traditional Rock Paper Scissors experience by allowing players to customize the number, names, and order of moves while maintaining a balanced, nontransitive winning system.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Live Demo:** [https://rockpaperscissorsevolved.vercel.app/](https://rockpaperscissorsevolved.vercel.app/)
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Play without registration or authentication.
+- Starts with the classic Rock, Paper, Scissors configuration.
+- Customize the game by adding, renaming, removing, and reordering moves.
+- Supports any odd number of moves greater than or equal to 3.
+- Automatically generates random names for newly added moves.
+- Drag and drop to change the order of moves.
+- Determines the winner using a circular, nontransitive rules system.
+- Uses HMAC-SHA256 to commit to the computer's move before the player makes a selection.
+- Reveals and verifies the computer's move after the player chooses.
+- Responsive interface built with Tailwind CSS.
 
-## Expanding the Oxlint configuration
+## Game Rules
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+### 1. Default Configuration
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+The game starts with three moves:
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+1. Rock
+2. Paper
+3. Scissors
+
+The traditional rules apply:
+
+- Rock beats Scissors.
+- Scissors beat Paper.
+- Paper beats Rock.
+- Selecting the same move results in a draw.
+
+### 2. Custom Moves and Winning Rules
+
+Players can customize the game through the **Game Settings** dialog.
+
+They can:
+
+- Add new moves.
+- Rename existing moves.
+- Remove moves.
+- Reorder moves using drag and drop.
+
+The number of moves must always be odd and at least 3. Move names must also be unique and non-empty.
+
+The order of moves determines the winning relationships.
+
+### 3. How the Circular Rules Work
+
+For an odd number of moves, each move beats exactly half of the other moves.
+
+A move beats the moves immediately preceding it in the circular order. The order wraps around, so the first move also follows the last move.
+
+For example, consider five moves:
+
+| Index | Move |
+|:-----:|:----:|
+| 0 | A |
+| 1 | B |
+| 2 | C |
+| 3 | D |
+| 4 | E |
+
+The winning relationships are:
+
+- A beats D and E.
+- B beats E and A.
+- C beats A and B.
+- D beats B and C.
+- E beats C and D.
+
+The remaining relationships work in the opposite direction.
+
+This creates a nontransitive system: there is no universally strongest move because every move has both moves it beats and moves that beat it.
